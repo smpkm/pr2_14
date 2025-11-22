@@ -1,8 +1,5 @@
 // ====== ЗАВДАННЯ 1 ======
 
-const firstRow = 'Slow and steady wins the race';
-const secondRow = 'You can say that again';
-
 function countLetter(str, letter) {
     let count = 0;
     for (let i = 0; i < str.length; i++) {
@@ -13,24 +10,31 @@ function countLetter(str, letter) {
     return count;
 }
 
-function getRow(firstRow, secondRow) {
-    const count1 = countLetter(firstRow, "a");
-    const count2 = countLetter(secondRow, "a");
-    return count1 > count2 ? firstRow : secondRow;
-}
+function runTask1() {
+    const row1 = document.getElementById("row1").value;
+    const row2 = document.getElementById("row2").value;
+    const letter = document.getElementById("letter").value;
 
-console.log(getRow(firstRow, secondRow));
+    if (!letter || letter.length !== 1) {
+        document.getElementById("result1").innerText = "Введіть одну букву!";
+        return;
+    }
 
-function interactiveTask1() {
-    const row1 = prompt("Введіть перший рядок:");
-    const row2 = prompt("Введіть другий рядок:");
-    const letter = prompt("Яку букву порахувати?");
     const c1 = countLetter(row1, letter);
     const c2 = countLetter(row2, letter);
-    if (c1 > c2) alert("У першому рядку більше букв '" + letter + "': " + row1);
-    else if (c2 > c1) alert("У другому рядку більше букв '" + letter + "': " + row2);
-    else alert("Кількість однакова!");
+
+    if (c1 > c2) {
+        document.getElementById("result1").innerText =
+            `Більше букв '${letter}' у першому рядку:\n${row1}`;
+    } else if (c2 > c1) {
+        document.getElementById("result1").innerText =
+            `Більше букв '${letter}' у другому рядку:\n${row2}`;
+    } else {
+        document.getElementById("result1").innerText = "Кількість однакова.";
+    }
 }
+
+
 
 // ====== ЗАВДАННЯ 2 ======
 
@@ -64,11 +68,8 @@ function formattedPhone(phone) {
     return "Неправильний формат номера!";
 }
 
-console.log(formattedPhone('+380664567890'));
-console.log(formattedPhone('80971234567'));
-console.log(formattedPhone('0671234567'));
-
-function interactivePhone() {
-    const input = prompt("Введіть номер телефону:");
-    alert(formattedPhone(input));
+function runPhone() {
+    const input = document.getElementById("phoneInput").value.trim();
+    const result = formattedPhone(input);
+    document.getElementById("result2").innerText = result;
 }

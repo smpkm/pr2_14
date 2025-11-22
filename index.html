@@ -7,7 +7,38 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>JS Завдання</h1>
+
+    <h1>JS Завдання з кнопками</h1>
+
+    <div class="block">
+        <h2>Завдання 1 — Порівняння кількості букв</h2>
+
+        <label>Перший рядок:</label>
+        <input id="row1" type="text" placeholder="Введіть перший рядок">
+
+        <label>Другий рядок:</label>
+        <input id="row2" type="text" placeholder="Введіть другий рядок">
+
+        <label>Буква для підрахунку:</label>
+        <input id="letter" type="text" maxlength="1" placeholder="a">
+
+        <button onclick="runTask1()">Порахувати</button>
+
+        <p class="result" id="result1"></p>
+    </div>
+
+
+    <div class="block">
+        <h2>Завдання 2 — Форматування телефону</h2>
+
+        <label>Телефон:</label>
+        <input id="phoneInput" type="text" placeholder="+380661234567 або 0971234567">
+
+        <button onclick="runPhone()">Форматувати</button>
+
+        <p class="result" id="result2"></p>
+    </div>
+
     <script src="main.js"></script>
 </body>
 </html>
